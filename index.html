@@ -1,1 +1,100 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#146b43">
+  <title>Mercadinho Marlene</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <small>CONTROLE DO MERCADINHO</small>
+      <h1>Mercadinho Marlene</h1>
+      <p>Organização simples para o seu negócio.</p>
+    </div>
+    <button id="shareApp">Compartilhar</button>
+  </header>
+
+  <main>
+    <section class="resumo">
+      <article><span>Clientes</span><strong id="statClients">0</strong></article>
+      <article><span>Estoque</span><strong id="statProducts">0</strong></article>
+      <article><span>Fiado em aberto</span><strong id="statDebt">R$ 0,00</strong></article>
+    </section>
+
+    <section class="alertas">
+      <article>
+        <h2>⏳ Vence em até 30 dias (<span id="expiryCount">0</span>)</h2>
+        <div id="expiryList"></div>
+      </article>
+      <article>
+        <h2>📦 Estoque baixo (<span id="lowCount">0</span>)</h2>
+        <div id="lowList"></div>
+      </article>
+    </section>
+
+    <section class="painel">
+      <h2>Contas atrasadas</h2>
+      <div id="lateList">Nenhuma conta atrasada.</div>
+    </section>
+
+    <nav class="menu">
+      <button class="nav active" data-tab="home">Início</button>
+      <button class="nav" data-tab="clients">Clientes</button>
+      <button class="nav" data-tab="notebook">Caderninho</button>
+      <button class="nav" data-tab="stock">Estoque</button>
+      <button class="nav" data-tab="history">Histórico</button>
+    </nav>
+
+    <section id="home" class="screen active">
+      <h2>Bem-vindo!</h2>
+      <p>Escolha uma área para administrar seu mercadinho.</p>
+      <button class="primary" data-go="clients">Cadastrar cliente</button>
+      <button class="primary" data-go="stock">Cadastrar produto</button>
+    </section>
+
+    <section id="clients" class="screen">
+      <h2>Clientes do caderninho</h2>
+      <input id="clientSearch" placeholder="Buscar por nome ou CPF">
+      <button class="primary" id="newClient">+ Novo cliente</button>
+      <div id="clientList" class="stack"></div>
+    </section>
+
+    <section id="notebook" class="screen">
+      <h2>Caderninho de fiado</h2>
+      <select id="entryClient">
+        <option value="">Selecione um cliente</option>
+      </select>
+      <div id="notebookBody" class="panel">
+        Escolha um cliente para abrir o caderninho.
+      </div>
+    </section>
+
+    <section id="stock" class="screen">
+      <h2>Controle de estoque</h2>
+      <input id="productSearch" placeholder="Buscar produto">
+      <button class="primary" id="newProduct">+ Novo produto ou lote</button>
+      <div id="stockList" class="stack"></div>
+    </section>
+
+    <section id="history" class="screen">
+      <h2>Histórico de movimentações</h2>
+      <div id="historyList" class="stack"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modalBox">
+      <button id="closeModal" class="fechar">✕</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
